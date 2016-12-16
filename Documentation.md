@@ -30,6 +30,34 @@ When ran in standalone mode, eMax can output statistics of a subset of the outpu
 
 # Behaviour generation
 
+## FML Templates
+
+A list of FML templates can be found in the following Google Doc:
+[FML table](https://docs.google.com/spreadsheets/d/1lGYr_nW_zc8PNruwIBbw-dhm1Ts_VFFBNZybGn28i68/edit#gid=0)
+
+Below is a description of some of these templates:
+
+### feedback_empty_n_01.xml
+Can be used with the parameters type and end to generate backchannel behaviour of your choice
+For possible values that you can assign to type and end please see the updated design table here (table): 
+
+https://docs.google.com/document/d/1asXt98X_7rYFvbNmpZbfNGnGMAMC8JirWXmMgsogkcY/edit
+
+Note that the end attribute can be a floating number or a reference (String) to another tag, I recommend using floating numbers specifying the desired duration then (given that start is always 0, meaning right now)
+Alex should be fixing a bug (noted on git) in the template translator for accepting both float numbers and strings for the end attribute
+
+### interaction_interruption_reaction_n_01.xml
+Can be used to trigger reactions to interruptions with the parameters Reaction Type and ReactionDuration
+It is basically an empty template that allows to send greta an empty FML with specific reaction types and their durations
+
+NOTE that ReactionType = replan is not suitable for this empty template, because for replan you actually need new speech and intentions to be sent,
+therefore if you wish to use the replan type you can set the ReactionType=replan now in any other template that is available (I modified all of them adding ReactionType and Duration as well)
+so that it is meant to be a reaction and proper speech and behaviour is generated to transition from currently playing to the new speech and behaviour specified in the FML template
+
+Possible reaction types and durations can be found in the following table:
+
+[Reaction types and durations](https://docs.google.com/document/d/1asXt98X_7rYFvbNmpZbfNGnGMAMC8JirWXmMgsogkcY/edit)
+
 ## Setting the agent's background
 You can set the environment (i.e. background) in use in the ARIA/System/Agent-Output/bin/Agent-Output.ini file. By default, for the Alice in Wonderland scenario this uses the "environment-ARIADemo2.xml" (N.B.: use "./environment-ARIADemo2.xml" in the config file to set the value)
 
