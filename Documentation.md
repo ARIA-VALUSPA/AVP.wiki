@@ -30,6 +30,15 @@ When ran in standalone mode, eMax can output statistics of a subset of the outpu
 
 # Behaviour generation
 
+## Setting the agent's background
+You can set the environment (i.e. background) in use in the ARIA-Greta.ini file. By default, for the Alice in Wonderland scenario this uses the “environment’ARIADemo2.xml”
+
+Below are two example environments:
+
+![Alice default background](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/AliceDefaultBackground.png)
+
+![Alice with a staircase background](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/AliceStairsBackground.png)
+
 ## Selecting what behaviour generator to use
 You can choose between two behaviour generators that come with ARIA-VALUSPA: GRETA or LIVING-ACTOR (LA).
 
