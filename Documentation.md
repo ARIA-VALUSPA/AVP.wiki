@@ -31,7 +31,7 @@ When ran in standalone mode, eMax can output statistics of a subset of the outpu
 # Behaviour generation
 
 ## Setting the agent's background
-You can set the environment (i.e. background) in use in the ARIA-Greta.ini file. By default, for the Alice in Wonderland scenario this uses the “environment’ARIADemo2.xml”
+You can set the environment (i.e. background) in use in the ARIA/System/Agent-Output/bin/Agent-Output.ini file. By default, for the Alice in Wonderland scenario this uses the “environment’ARIADemo2.xml”
 
 Below are two example environments:
 
