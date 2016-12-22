@@ -42,7 +42,8 @@ The agent does not say the same thing twice (i.e. the user has to change valence
 Examine the accompanying Flipper templates to see our solution, `tutorial2.xml`.
 
 ### Task: change the template so that the agent responds after each user utterance with an encouraging remark:
-When a user says something, after the agent made a remark about the user’s state, the agent responds with ‘Really? Tell me more!’. _Hint_: look at Example 1.
+When a user says something, after the agent made a remark about the user’s state, the agent responds with ‘Really? Tell me more!’. 
+_Hint_: look at Example 1.
 
 ## Example 3: Funny or not
 In this example we show some logic (e.g. random) and how to use SSI input to select agent behaviour. We want the agent to tell jokes and show that it understands whether or not the user thought the joke was funny. 
