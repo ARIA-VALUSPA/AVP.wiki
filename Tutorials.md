@@ -1,5 +1,13 @@
 # Running the default scenario
-[Explain how to run the Alice scenario]
+
+## Set up Dialogue Manager
+Go to the folder of the dialogue manager, which is located at `..\ARIA\Agent-Core-New\`. There are two configuration folders in the DM folder, `config` and `configStandalone`. The former is for configuring the dialogue manager in the integrated system, whereas the `configStandalone` is for configuring the dialogue manager without SSI or a behavior realizer, mostly useful for demo purposes.
+
+In the config folder, open the `managers.xml` file and make sure that all managers are *uncommented* (e.g Intent Manager, Turn Manager, etc). To run the simple question answering, you have to make sure the templates loaded in the IntentManager’s templates are: `info-rules.xml`, `opening-rules.xml` and `closing-rules.xml`. In the BehaviourManager’s templates, make sure to activate `info-responses.xml`, `opening-responses.xml` and `closing-responses.xml`. By default this should be the case. In this particular scenario you can greet Alice, ask about the proposed three characters and say goodbye. Be sure to only include a single noun when using anaphora. See in the 'Create your own scenario' section below the reference to the example dialogue that can be held with this scenario.
+
+If you want to run the more extensive (not yet bug-free) QA matcher, be sure to make the lines active of `opening-rules.xml`, `closing-rules.xml` and `question-intent.xml`. Also, adjust the Behaviour Manager’s templates to include `opening-responses.xml`, `closing-responses.xml` and `question-response.xml`. Here you can ask questions which contain specific keywords (see `QAPairs.xlsx` in the tutorial section 'Create your own scenario'), for which Alice knows a response. These have not been fully tested and might contain some weird sentences.
+
+After you have configured the `managers.xml`, you can go to the root folder and start the System according to the instructions in the `README.md`. You can always kill each component separately with the launcher, the Agent Input, the Agent Core or the Agent Output. For the Dialogue Manager, you can kill the Agent Core in between, update your managers.xml or templates if need be and restart it via the launcher (or the `run.bat` in the Agent Core folder, which gives more explanation or possible syntax errors).
 
 # Using NOVA to visualise and analyse an interaction
 
@@ -11,7 +19,12 @@ Next, you must [download and install NOVA](https://github.com/hcmlab/nova), whic
 
 # Creating your own scenario
 This tutorial will teach you some of the basics of Flipper for the ARIA-VALUSPA project using example templates (please find them in the accompanying Examples.zip). The setup is as follows: for each example we specify some simple rules for the system, we provide the Flipper templates for the example, and we give you a task (optional) to change the template in order to practise.
-A general introduction to Flipper can be found [here](https://github.com/ARIA-VALUSPA/Flipper/wiki). 
+A general introduction to and manual for Flipper can be found [here](https://github.com/ARIA-VALUSPA/Flipper/wiki). The tutorial folder contains next to the tutorial files, also documents for:
+* This tutorial (FlipperTutorial.docx)
+* The possible information states in Flipper (Information States.xlsx)
+* The possible tags for emotion in the behaviour class (FMLParameters.docx)
+* The QAPairs used for the more 'complex' QA-matching in Flipper (QAPairs.xlsx)
+* Example of dialogue with the simple QA conversation (Example Dialogue SimpleQA.docx)
 
 With each example we offer our solution in a zip-file. 
 Please extract this zip to: `“..\ARIA\System\Agent-Core-New\templates\Examples\”`
