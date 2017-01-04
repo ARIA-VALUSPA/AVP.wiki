@@ -1,3 +1,36 @@
-Here are the installation instructions
+### Instalation
+#### General system
+1. Clone or download this repository
+2. Install [Java JDK 8 64 bit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+3. Add a [new system environment variable](http://superuser.com/questions/949560/how-do-i-set-system-environment-variables-in-windows-10) called JAVA_HOME which points to the JDK installation path, for example "C:\Program Files\Java\jdk1.8.0_112".
+    + this is required by ActiveMQ, if ActiveMQ doesn't function properly please refer to [this guide](http://activemq.apache.org/version-5-getting-started.html)
+4. Run get_models.bat from the RunMeFirst folder to download all required models.
 
-The ARIA-FrameWork uses [OpenSmile version 2.1.0 inside SSI](http://audeering.com/research/opensmile/#download). If you have the source for SSI and OpenSmile you can build your own binaries.
+#### ASR
+1. Download and install [VMware Workstation Player 12 for Windows 64-bit](https://my.vmware.com/en/web/vmware/free#desktop_end_user_computing/vmware_workstation_player/12_0)
+2. Download and unzip the VM to your hard drive (requires ~ 30 GB disk space and may occupy up to 6 GB RAM)
+     + url:       https://hcm-lab.de/cloud/index.php/s/r6x9ha8XD3YJNzn
+     + password:  Wonderland2016
+3. At the first start of Workstation Player 12 select 'Open a Virtual Machine' and choose 'Ubuntu 64-bit.vmx' from the VM folder (select 'I copied it')
+4. Open the network settings 'Player->Manage->Virtual Machine Settings' and select'Network Adapter'
+    + Choose 'NAT' if the virtual machine should have access to internet.
+    + Otherwise choose 'Host-only'
+
+
+### Running
+#### ASR
+1. Select the ARIA image
+4. Press 'Play virtual machine'
+5. Credentials:
+     + username: alice
+     + password: Wonderland2016
+6. Check the IP address that was assigned to this machine by opening a terminal and running 'ifconfig'. It should be in the format 192.168.*.*. Use this information in the configuration dialog of the system launcher.
+5. In your home directory you'll find two scripts 'GERMAN.sh' and 'ENGLISH.sh' to run the ASR for different languages (in different terminal windows)
+7. Run the english asr by opening a terminal and typing './ENGLISH.sh'
+
+#### General System
+1. Run 'Start ActiveMQ.bat'
+2. Run 'RUN-Alice.bat'
+3. Ensure the ASR machine is running and waiting for clients
+4. In the configuration dialog that shows, enter the IP address of the ASR machine.
+
