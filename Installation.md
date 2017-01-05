@@ -1,3 +1,10 @@
+### System requirements
+* Modern high-end CPU 
+* 8 GB RAM (16 GB or more if running the ASR in a virtual machine)
+* CUDA enabled NVidia GPU
+* Close talk microphone
+* Windows 8 64 bit, Windows 10 64 bit
+
 ### Instalation
 #### General system
 1. Clone or download this repository
