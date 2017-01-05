@@ -5,7 +5,7 @@
 * Close talk microphone
 * Windows 8 64 bit, Windows 10 64 bit
 
-### Instalation
+### Installation
 #### General system
 1. Clone or download this repository
 2. Install [Java JDK 8 64 bit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
