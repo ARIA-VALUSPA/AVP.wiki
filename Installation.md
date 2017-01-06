@@ -7,7 +7,7 @@
 
 ### Installation
 #### General system
-1. Clone or download this repository
+1. Clone or download [this repository] (https://github.com/ARIA-VALUSPA/ARIA-System)
 2. Install [Java JDK 8 64 bit](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 3. Add a [new system environment variable](http://superuser.com/questions/949560/how-do-i-set-system-environment-variables-in-windows-10) called JAVA_HOME which points to the JDK installation path, for example "C:\Program Files\Java\jdk1.8.0_112".
     + this is required by ActiveMQ, if ActiveMQ doesn't function properly please refer to [this guide](http://activemq.apache.org/version-5-getting-started.html)
