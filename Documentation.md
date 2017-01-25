@@ -39,9 +39,9 @@ Below is a description of some of these templates:
 
 ### feedback_empty_n_01.xml
 Can be used with the parameters type and end to generate backchannel behaviour of your choice
-For possible values that you can assign to type and end please see the updated design table here (table): 
+For possible values that you can assign to type and end please see the updated design table in the following deliverable, section 2.2: 
 
-https://docs.google.com/document/d/1asXt98X_7rYFvbNmpZbfNGnGMAMC8JirWXmMgsogkcY/edit
+https://drive.google.com/file/d/0B_Wwmu__kRHUanVjTm9fcS0wTzg/view
 
 Note that the end attribute can be a floating number or a reference (String) to another tag, I recommend using floating numbers specifying the desired duration then (given that start is always 0, meaning right now)
 Alex should be fixing a bug (noted on git) in the template translator for accepting both float numbers and strings for the end attribute
