@@ -80,13 +80,13 @@ If System.animEngine = LIVING-ACTOR, then LA should be running with the agent lo
 A tester is available by setting to true the parameter in the config file named InterruptionTester.visible
 
 The window allows you to:
-1.Select and FML file to test (for example you can use bin/Examples/ARIA-VALUSPA/FML/Interruptions/Presentation.xml)
-2.Choose the time when the interruption will occur after the FML is sent to the behavior generation system (i.e. ARIA-Greta)
-1. Choose the type of reaction (and duration of this reaction) that the agent should display:
+* Select and FML file to test (for example you can use bin/Examples/ARIA-VALUSPA/FML/Interruptions/Presentation.xml)
+* Choose the time when the interruption will occur after the FML is sent to the behavior generation system (i.e. ARIA-Greta)
+* Choose the type of reaction (and duration of this reaction) that the agent should display:
   * HALT: the agent stops speaking yielding the turn
   * OVERLAP: the agent continues speaking keeping the turn
   * REPLAN: the agent re-plans the discourse with a new FML being sent to ARIA-Greta (in this case another file chooser will appear and you can choose, for example, the file located at bin/Examples/ARIA-VALUSPA/FML/Interruptions/Replan.xml)
-1. Hit Test and you will see the selected FML file being played and after the time specified (in second) the simulated user interruption occurring and so the reaction according to the type and duration parameters being chosen.
+* Hit Test and you will see the selected FML file being played and after the time specified (in second) the simulated user interruption occurring and so the reaction according to the type and duration parameters being chosen.
 
 Note that these reactions to interruptions are available also in the form of FML-Templates and they can be parametrized by the Dialogue Manager:
 * For HALT and OVERLAP: use interaction_interruption_reaction_n_01.xml where you can specify reaction_type="HALT" | "OVERLAP", and reaction_duration (see below)
