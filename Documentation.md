@@ -80,8 +80,8 @@ If System.animEngine = LIVING-ACTOR, then LA should be running with the agent lo
 A tester is available by setting to true the parameter in the config file named InterruptionTester.visible
 
 The window allows you to:
-1. Select and FML file to test (for example you can use bin/Examples/ARIA-VALUSPA/FML/Interruptions/Presentation.xml)
-1. Choose the time when the interruption will occur after the FML is sent to the behavior generation system (i.e. ARIA-Greta)
+1.Select and FML file to test (for example you can use bin/Examples/ARIA-VALUSPA/FML/Interruptions/Presentation.xml)
+2.Choose the time when the interruption will occur after the FML is sent to the behavior generation system (i.e. ARIA-Greta)
 1. Choose the type of reaction (and duration of this reaction) that the agent should display:
   * HALT: the agent stops speaking yielding the turn
   * OVERLAP: the agent continues speaking keeping the turn
