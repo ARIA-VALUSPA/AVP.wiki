@@ -7,8 +7,10 @@
 * Added options in ARIA-Greta.ini to configure the BML Feedback Receiver component (see the Connections (ActiveMQ) section in the ini file)
 * Bug fixes with speech synthesis when reacting to interruptions (time markers in ARIA-Greta are correctly set with the new timing of the reaction)
 * Bug fix for Reaction to interruption (OVERLAP type)
+
 ## eMax:
 * Updated eMax to use iCCR as a point detector
+
 ## SSI:
 * Arousal, valence, and interest are stored as annotations
 * Added DM logging through the pipeline as Nova annotations
