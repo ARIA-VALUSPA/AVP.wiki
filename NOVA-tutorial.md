@@ -97,9 +97,6 @@ Starts or stops playback
 
 * 'Ctrl' + 'S'
 
-Save the selected annotation tier
-
-* 'Shift + Ctrl' + 'S'
 
 Save the selected annotation tier and mark annotation as finished
 
@@ -160,10 +157,14 @@ Pastes the segment to the green cursor position
 Arrange selected tier to samplerate defined in options
 
 
-
 * 'Ctrl + 'R' || F5
 
 Reload selected Tier (either from File, or Database)
+
+
+* 'M'
+
+On Continuous tiers, bind the mouse to the score
 
 
 
