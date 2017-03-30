@@ -74,6 +74,9 @@ Examine the accompanying Flipper templates to see our solution, `tutorial3.xml`.
 If user is present according to SSI, the agent tells jokes. Otherwise the agent does nothing.
 _Hint_: find the appropriate Information State in the `Information States.xlsx` (found in the tutorials folder)
 
+## Custom scenario
+If you want to write your own templates, it's good to use dialogue acts for structuring the dialogue within Flipper. For the ARIA-framework, we take the taxonomy from DIT++, found on [https://dit.uvt.nl](https://dit.uvt.nl).
+
 # Using the SSI output for other projects
 
 The following files are created during a session:
