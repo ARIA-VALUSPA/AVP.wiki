@@ -27,6 +27,10 @@ When ran in standalone mode, eMax can output statistics of a subset of the outpu
 
 ## ASR
 
+# Dialogue Management
+
+## Creating dialogue scenarios
+To create scenarios with the ARIA system, we point towards the tutorial on https://github.com/ARIA-VALUSPA/ARIA-System/wiki/ARIA-Framework-Tutorial. Also see the Flipper wiki for standards and methods for writing dialogue templates (https://github.com/ARIA-VALUSPA/Flipper/wiki).
 
 # Behaviour generation
 
