@@ -40,18 +40,19 @@ A list of FML templates can be found in folder of the dialogue manager, usually 
 
 The following is the description of the input parameters of FML Templates:
 
-
+![Alice default background](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/FMLTemplatesTags.png)
 
 Note that for FML Templates taking in input a **sentence**, the punctuation mark MUST be added. Those are the templates that have a place-holder of type `<aria-variable type="sentence" />`
+
+This is the full list of FML Templates with supported tags and types:
+
+![Alice default background](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/FML-Templates-Index-Sheet.png)
 
 ## Special FML Templates
 The following are two special templates that can be used for generating back-channel behavior (feedback_empty_n_01.xml) and reactions to user's interruptions (interaction_interruption_reaction_n_01.xml):
 
 ### feedback_empty_n_01.xml
-Can be used with the parameters type and end to generate backchannel behaviour of your choice
-For possible values that you can assign to type and end please see the updated design table in the following deliverable, section 2.2: 
-
-https://drive.google.com/file/d/0B_Wwmu__kRHUanVjTm9fcS0wTzg/view
+Can be used with the parameters type and end to generate backchannel behaviour of your choice.
 
 Note that the end attribute can be a floating number or a reference (String) to another tag, recommend using floating numbers specifying the desired duration then (given that start is always 0, meaning right now)
 
