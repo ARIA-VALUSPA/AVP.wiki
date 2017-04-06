@@ -42,7 +42,9 @@ The following is the description of the input parameters of FML Templates:
 
 ![FML Templates Tags](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/FMLTemplatesTags.png)
 
-Note that for FML Templates taking in input a **sentence**, the punctuation mark MUST be added. Those are the templates that have a place-holder of type `<aria-variable type="sentence" />`
+General remarks:
+* In FML Templates taking in input a **sentence**, the punctuation mark MUST be added. Those are the templates that have a place-holder of type `<aria-variable type="sentence" />`
+* The FML Translator supports a pair of special time markers that can be inserted in a place-holder of type `<aria-variable type="sentence" />` for emphasizing a portion of the sentence. For example in the sentence _"I am Alice the virtual agent"_ the special time markers can be added in this way: "I am `<tm id="DMImpBegin" />`Alice `<tm id="DMImpEnd" />` the virtual agent."
 
 This is the full list of FML Templates with supported tags and types:
 
