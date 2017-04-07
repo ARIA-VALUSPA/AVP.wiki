@@ -54,9 +54,9 @@ This is the full list of FML Templates with supported tags and types:
 The following are two special templates that can be used for generating back-channel behavior (feedback_empty_n_01.xml) and reactions to user's interruptions (interaction_interruption_reaction_n_01.xml):
 
 ### feedback_empty_n_01.xml
-Can be used with the parameters type and end to generate backchannel behaviour of your choice.
+Can be used with the parameters **type** and **end** to generate backchannel behaviour of your choice.
 
-Note that the end attribute can be a floating number or a reference (String) to another tag, recommend using floating numbers specifying the desired duration then (given that start is always 0, meaning right now)
+Note that the end attribute can be a floating number or a reference (String) to another tag, recommend using floating numbers specifying the desired duration then (given that start is always 0, meaning right now). Otherwise the recommended string reference can be: `end="bc1:start+1.5"`. This sets the end of the backchannel after 1.5s of the start time assuming that the id of the backchannel element is bc1.
 
 ### interaction_interruption_reaction_n_01.xml
 Can be used to trigger reactions to interruptions with the parameters Reaction Type and ReactionDuration
