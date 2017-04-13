@@ -12,7 +12,7 @@
 * Fixed issue which made the IP field unavailable
 ## SSI
 * fixed bug in the kaldi component which caused ASR accuracy issues
-## EMax
+## eMax
 * updated emotions models
 ## Dialogue manager
 * improved QA matcher
