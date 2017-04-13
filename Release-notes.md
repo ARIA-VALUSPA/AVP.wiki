@@ -1,3 +1,25 @@
+# 2.2 Release Notes:
+## GRETA: 
+* Updated ARIA-Greta from version 1.0.4 to 1.1.0 (Greta changes below extracted from Greta changelog)
+* New features:
+  * Support for emotion tag in backchannel feedback template (i.e. feedback_empty FML template)
+* Improvements:
+  - Included Cerevoice engine (Cereproc) for Win32, x64, macOS, Linux32 and Linux64 platforms
+  - Redesigned FML Templates now supporting the new Dialogue Manager (retrocompatibility with old version has been kept)
+  - The new FML Templates are located in \ARIA-Greta\bin\Examples\ARIA-VALUSPA\FML\Templates-2.0
+  - Almost the totality of FML Templates now support Cereproc's <voice emotion="calm|cross|happy|sad"> tag
+## Launcher
+* Fixed issue which made the IP field unavailable
+## SSI
+* fixed bug in the kaldi component which caused ASR accuracy issues
+## EMax
+* updated emotions models
+## Dialogue manager
+* improved QA matcher
+* improved dialog templates
+## Framework
+* fixed issue with running the system when the host name contains '_'
+* fixed bug in reporting the detected face id
 # 2.1 Release Notes:
 ## GRETA:
 * Updated ARIA-Greta from version 1.0.1 to 1.0.4 (Greta changes below extracted from Greta changelog)
