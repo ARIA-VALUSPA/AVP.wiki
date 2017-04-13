@@ -9,7 +9,7 @@
   - The new FML Templates are located in \ARIA-Greta\bin\Examples\ARIA-VALUSPA\FML\Templates-2.0
   - Almost the totality of FML Templates now support Cereproc's <voice emotion="calm|cross|happy|sad"> tag
 ## CereProc:
-* Several bug fixes: 
+* Several bug fixes and improvements: 
   - improved handling of breaks in prosody tags
   - several potential crashs in interruption API have been resolved
   - full support of each interrupt type / boundary type
