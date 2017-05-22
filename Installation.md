@@ -4,6 +4,7 @@
 * CUDA enabled NVidia GPU
 * Close talk microphone
 * Windows 8 64 bit, Windows 10 64 bit
+* Python 3.5.x
 
 ### Installation
 #### General system
