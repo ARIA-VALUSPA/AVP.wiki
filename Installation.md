@@ -43,5 +43,16 @@
 4. In the configuration dialog that shows, enter the IP address of the ASR machine.
 5. For best performance adjust the sensitivity of your microphone so that the audio waveform displayed in a window title 'AUDIO(RAW)' is using the full value range but without clipping:
 
-sensitivity too low: 
+* sensitivity too low: 
+
+![](https://raw.githubusercontent.com/ARIA-VALUSPA/ARIA-System/master/DocumentationMaterial/mic_too_low.PNG)
+
+
+* sensitivity too high (causes clipping):
+
+![](https://raw.githubusercontent.com/ARIA-VALUSPA/ARIA-System/master/DocumentationMaterial/mic_too_loud.PNG)
+
+
+* sensitivity about right: 
+
 ![](https://raw.githubusercontent.com/ARIA-VALUSPA/ARIA-System/master/DocumentationMaterial/mic_good.PNG)
