@@ -1,3 +1,16 @@
+# 2.3 Release Notes:
+N.B. 2.3 will be released in early July. Release notes here are tentative until actual release.
+## Greta
+New features: 
+ - Added support for changing Information States for ARIA agent, currently supporting 2 Information: Interaction State and Language
+  -- Interaction States can be: IDLE | ENGAGING | ENGAGED | DISENGAGING
+  -- Language can be: english, french and german
+ - Added ActiveMQ support for changing Interaction State and Language from external components
+  — Change is possible through a message without payload and properties only, use property “language” and property “interaction-state" with a string value to change, respectively, language and interaction state
+  -- The ActiveMQ topic is changable the AgentOutput.ini file (default topic vib.input.aria.InformationStates)
+  -- A tester interface to change interaction state and language of the ARIA agent has also been added (make it visible/invisible in the ini config file, via the ARIAInformationStateTester.visible boolean parameter)
+Bug Fixes: fixed a bug gazeShift behaviors
+
 # 2.2 Release Notes:
 ## GRETA: 
 * Updated ARIA-Greta from version 1.0.4 to 1.1.0 (Greta changes below extracted from Greta changelog)
