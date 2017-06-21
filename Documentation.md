@@ -32,6 +32,39 @@ When ran in standalone mode, eMax can output statistics of a subset of the outpu
 ## Creating dialogue scenarios
 To create scenarios with the ARIA system, we point towards the tutorial on https://github.com/ARIA-VALUSPA/ARIA-System/wiki/ARIA-Framework-Tutorial. Also see the Flipper wiki for standards and methods for writing dialogue templates (https://github.com/ARIA-VALUSPA/Flipper/wiki).
 
+## FML selection
+
+Here we describe what steps the system takes to respond to the user. The table below shows two turns in a typical user-agent dialogue. The first column shows who has the turn. The second column shows the verbal utterances during the turn. The third column shows the keywords that are extracted from the NLP component of the user's utterance. The user's intent, computed by the Intent Recognizer in DIT++ terms, is shown in column four. The three remaining columns indicate the user's emotional stance, arousal, and valence computed by the Agent Input block through acoustic and visual features (e.g. prosody, facial expressions). 
+
+An illustrated example of user-agent turns with values computed in the Agent Core:
+
+| Turn  | Utterance | Keywords | Intent | Emotion | Arousal | Valence |
+| ------------- | ------------- | --| --| --| --| -------------------|
+| User | What can you tell me about the white rabbit? | info, white, rabbit | setQuestion | happy | 0.6 | 0.6 |
+| Agent | The white rabbit was mean at the tea party. | |  | inform | angry | 0.6 | 0.2 \\ \bottomrule \\
+
+The Intent Recognizer provides to the agent's mental state in the DM the output of its computation indicating that the user had the communicative function of asking a question (`setQuestion` in DIT++) with some additional keywords ('white' and 'rabbit') representing the subject. The Intent Planner picks an `informStatement` FML Template which is intended to provide information and waits until it is the agent's turn to give the response. This FML template, shown in the example below contains a `var` element for a sentence clause that can be filled with the agent's utterance. All the attributes in the template that are changeable are indicated with a question mark. 
+From the agent's mental state, an angry emotional expression has been computed (emotion alignment with sentiment words, such as 'mean'). The agent's emotional expression can be computed from the mental state, `type` becomes `angry` based on alignment with detected sentiment words in the user's utterance, in this case 'mean'.
+The type attribute of the `voice` and `emotion` tags is set accordingly, thus the NVBG system in the Agent Output, upon receiving the transformed FML-APML, can produce the utterance with an angry synthesized voice and behaviours. Finally, given that the Intent Planner does not provide specific values for certainty and emphasis, those attributes obtain a default value (i.e. none). The performative element will produce the appropriate non-verbal behaviour when given in input to the NVBG component in the Agent Output.
+
+The FML Template describing an information statement in DIT++.
+
+ 
+    <fml>
+        <speech id="s1" start="0.0" language="english" voice="cereproc">
+            <alternative id="alt1" name="inform" type="selectable">
+                <alt-option ref="opinion"><tm id="tm0"/><voice type='?'><var id="var1" type="sentence"/></voice><tm id="tm1"/></alt-option>
+                <alt-option ref="neutral"><tm id="tm0"/><voice type='?'><var id="var1" type="sentence"/></voice></alt-option>
+            </alternative>		`
+        </speech>
+        <emphasis id="emp1" start="s1:tm0" level="?" end="s1:tm1" importance="1"/>
+        <emotion id="emo1" type="?" regulation="felt" start="s1:tm0" end="s1:tm1" intensity="1" importance="1.0"/>
+        <certainty id="cr1" type="?" start="s1:tm0" end="s1:tm1" intensity="0.5" importance="0.5"/>
+        <performative id="p1" type="inform" start="s1:tm0" end="s1:tm1" />
+    </fml>
+
+
+
 # Behaviour generation
 
 ## FML Templates
