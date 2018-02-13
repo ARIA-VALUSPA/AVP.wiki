@@ -30,14 +30,15 @@ When ran in standalone mode, eMax can output statistics of a subset of the outpu
 # Dialogue Management
 
 ## Setting dialogue scenarios
-The main purpose of the AVP is to develop scenarios for your own. In our agent, we have developed a Book-ARIA and an Industry-ARIA scenario. For the ARIA Dialogue Manager, and to switch between scenarios, there’s two properties files that need to be adjusted, namely the aria.properties file and the QAM.properties file.
+The main purpose of the AVP is to develop scenarios for your own. In our agent, we have developed a Book-ARIA and an Industry-ARIA scenario. For the ARIA Dialogue Manager, and to switch between scenarios, there’s two properties files that need to be adjusted, namely the `aria.properties` file and the `ariaQAM.properties` file.
 
-* In the aria.properties file, you have to remove/add dialogue templates you want to use in each scenario, or add an extra line of a scenario containing all the dialogue templates you require. In the given aria.properties file you can already find the dialogue templates required for the Book-ARIA and Industry-ARIA.
+* In the `aria.properties` file, you can add/remove dialogue templates you want to use in each scenario, or add an extra line of a scenario containing all the dialogue templates you require. In the given `aria.properties` file you can already find the dialogue templates required for the Book-ARIA and Industry-ARIA.
 
-* In the ariaQAM.properties file you have to adjust the QA-knowledge base that matches with your dialogue templates of a different scenario. In the current ariaQAM.properties we have put both knowledge bases of the Book-ARIA and Industry-ARIA.
-** You can also change the defaultanswers.txt, which are replies when the agent doesn’t know what to say, though this is not a necessity when changing scenarios.
+* In the `ariaQAM.properties` file you have to adjust the QA-knowledge base that matches with your dialogue templates of a different scenario. In the current `ariaQAM.properties` we have put both knowledge bases of the Book-ARIA and Industry-ARIA. You can also change the `defaultanswers.txt`, which are replies when the agent doesn’t know what to say, though this is not a necessity when changing scenarios.
 
-Once the correct dialogue templates and knowledge base are set, we’re ready to launch the dialogue manager. Be sure to have Maven installed, and run the install_flipper.bat and update.bat in the root folder of the Dialogue Manager first. Once the initial setup is done, you can start the run.bat.
+Once the correct dialogue templates and knowledge base are set, we’re ready to launch the dialogue manager. Be sure to have Maven installed, and run the `install_flipper.bat` and `update.bat` in the root folder of the Dialogue Manager first. Once the initial setup is done, you can start the `run.bat`.
+
+More specifics on how to write other scenarios can be found on the [wiki](https://github.com/hmi-utwente/Flipper-2.0/wiki) of [Flipper 2.0](https://github.com/hmi-utwente/Flipper-2.0).
 
 ## FML selection
 
