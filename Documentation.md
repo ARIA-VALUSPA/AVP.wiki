@@ -14,8 +14,9 @@ As part of the ARIA Valuspa Platform (AVP), SSI is used to capture and synchroni
 | Input | Processing | Output |
 | ------------- | ------------- | ------------- |
 | Audio (mono, 16kHz)  | Automatic Speech Recognition (see ASR) | Json string with a n-best list of the recognized words |
-| | Paralinguistic feature extraction (see OpenSmile) and prediction into high-level categories using pre-trained Support Vector Machines (SVM) | Probability scores for Age (4 class), Gender (3 class), Arousal, Valence, and Interest |
-| Video (rgb, 640x480) | Facial feature extraction (see Emax) and inference of high-level concepts with a Bayesian Network | Probability scores for Arousal, Valence, and Interest |
+| | Paralinguistic feature extraction (see OpenSmile) and prediction into high-level categories using pre-trained Support Vector Machines (SVM) | Probability scores for Age (4 class), Gender (3 class), Arousal |
+| Video (rgb, 640x480) | Facial feature extraction (see Emax) and inference of high-level concepts with a Bayesian Network | Probability scores for Valence and Interest |
+| Video (rgb, 640x480) | Basic emotion scores (see Emax) | Scores for Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise |
 
 https://rawgit.com/hcmlab/ssi/master/docs/index.html
 
