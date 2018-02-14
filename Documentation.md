@@ -9,9 +9,13 @@ The Social Signal Interpretation (SSI) framework offers tools to record, analyse
 
 ![](https://hcm-lab.de/projects/ssi/wp-content/uploads/2015/02/ssi-scheme.png)
 
-As part of the ARIA Valuspa Platform (AVP), SSI is used to capture and synchronize sensor inputs, pre-process the raw signals, extract high-level features, collect ASR results and model predictions, and provide this information in a coherent way to the other modules. The following table lists 
+As part of the ARIA Valuspa Platform (AVP), SSI is used to capture and synchronize sensor inputs, pre-process the raw signals, extract high-level features, collect ASR results and model predictions, and provide this information in a coherent way to the other modules. The following table gives an overview of the in- and outputs:
 
- to grab the audio-visual input of the user.
+| Input | Processing | Output |
+| ------------- | ------------- | ------------- |
+| Audio (mono, 16kHz)  | Automatic Speech Recognition (see ASR) | Json string with a n-best list of the recognized words |
+| | Paralinguistic feature extraction (see OpenSmile) and prediction into high-level categories using pre-trained Support Vector Machines (SVM) | Probability scores for Age (4 class), Gender (3 class), Arousal, Valence, and Interest |
+| Video (rgb, 640x480) | Facial feature extraction (see Emax) and inference of high-level concepts with a Bayesian Network | Probability scores for Arousal, Valence, and Interest |
 
 https://rawgit.com/hcmlab/ssi/master/docs/index.html
 
