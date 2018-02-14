@@ -130,9 +130,9 @@ The pipeline used by the AVP is located in ``ARIA\System\Agent-Input\ssi\pipes\a
 | ``recording`` | Logs the interaction and processed streams for later analysis. |
 | ``visualization`` | Displays graphs to monitor the processing. |
 
+For further reading please refer to the official [documentation](https://rawgit.com/hcmlab/ssi/master/docs/index.html):
 
 
-https://rawgit.com/hcmlab/ssi/master/docs/index.html
 
 ## eMax
 
