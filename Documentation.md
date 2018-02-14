@@ -40,7 +40,7 @@ Finally, all information is combined into a single XML string and is published o
 </user>
 ```
 
-In SSI, a processing pipeline is defined using a xml-based language. In the following, we give some pipeline snippets to illustrate the basic usage:
+In SSI, a processing pipeline is defined using a xml-based language. Pipeline files have the file extension ``.pipeline``. In the following, we give some pipeline snippets to illustrate the basic usage:
 
 * SSI components are outsourced into dll's and loaded at run-time:
 
@@ -102,20 +102,20 @@ In SSI, a processing pipeline is defined using a xml-based language. In the foll
 </object>
 ``` 
 
-Strings in the format ``$(variables)`` are variables and defined outside the pipeline in separate configuration files, e.g.:
+Strings in the format ``$(variables)`` are variables and defined outside the pipeline in separate configuration files with the file extension ``.pipeline-config``, e.g.:
 
 ``` xml
 # sync
 
-sync:pipe:port = 1111					# port used to synchronize pipelines
+sync:pipe:port  = 1111					# port used to synchronize pipelines
 sync:notify:url = udp://255.255.255.255:2222		# url to send notifications
 
 # logging
 
-log:use  	=true
+log:use  	= true
 log:dir 	= log
-log:role:user = user
-log:role:agent = agent
+log:role:user   = user
+log:role:agent  = agent
 ```
 
 The pipeline used by the AVP is located in ``ARIA\System\Agent-Input\ssi\pipes\all-in-one-final\``. Processing is distributed over several files ending on ``.pipeline``:
