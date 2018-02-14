@@ -118,7 +118,7 @@ log:role:user   = user
 log:role:agent  = agent
 ```
 
-The pipeline used by the AVP is located in ``ARIA\System\Agent-Input\ssi\pipes\all-in-one-final\``. Processing is distributed over several files ending on ``.pipeline``:
+The pipeline used by the AVP is located in ``ARIA\System\Agent-Input\ssi\pipes\all-in-one-final\``. Processing is distributed over several files:
 
 | File | Task |
 | ------------- | ------------- |
