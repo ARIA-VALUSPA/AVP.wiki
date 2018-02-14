@@ -15,15 +15,15 @@ As part of the ARIA Valuspa Platform (AVP), SSI is used to capture and synchroni
 | ------------- | ------------- | ------------- |
 | Audio (mono, 16kHz)  | Voice activity detection | 1 for voiced frames, 0 otherwise |
 | | Automatic Speech Recognition (see ASR) | Json string with a n-best list of the recognized words |
-| | Paralinguistic feature extraction (see OpenSmile) and prediction into high-level categories using pre-trained Support Vector Machines (SVM) | Probability scores [0..1] for Age (4 class), Gender (3 class), Arousal |
-| Video (rgb, 640x480) | Facial feature extraction (see Emax) and inference of high-level concepts with a Bayesian Network | Probability scores [0..1] for Valence and Interest |
+| | Paralinguistic feature extraction (see OpenSmile) and prediction into high-level categories using pre-trained Support Vector Machines (SVM) | Probability scores [0..1] for Age (4 class), Gender (3 class), Arousal and Interest (fused) |
+| Video (rgb, 640x480) | Facial feature extraction (see Emax) and inference of high-level concepts with a Bayesian Network | Probability scores [0..1] for Valence and Interest (fused) |
 | | Basic emotion scores (see Emax) | Scores for Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise |
 
 Intermediate processing steps are monitored in different windows:
 
 ![](https://github.com/ARIA-VALUSPA/ARIA/blob/beta/System/Agent-Input/ssi/pipes/all-in-one-final/media/female.png)
 
-Final information goes into a single XML string, which is published on a ActiveMQ topic:
+Finally, all information is combined into a single XML string and is published on an ActiveMQ topic:
 
 ```xml
 <user>
@@ -39,6 +39,97 @@ Final information goes into a single XML string, which is published on a ActiveM
     <emotions neutral="0.13" anger="0.18" disgust="0.27" fear="0.00" happiness="0.32" sadness="0.01" surprise="0.09" />
 </user>
 ```
+
+In SSI, a processing pipeline is defined using a xml-based language. In the following, we give some pipeline snippets to illustrate the basic usage:
+
+* SSI components are outsourced into dll's and loaded at run-time:
+
+``` xml
+<register>		
+  <load name="audio" />
+  <load name="camera"/>
+</register>
+```
+
+* Connect a camera sensor:
+
+``` xml
+<sensor create="Camera" option="options/camera" fps="25.0">
+   <output channel="video" pin="video" size="2.0s"/>
+</sensor>	
+```
+
+* Forward the image stream to Emax:
+
+``` xml
+<transformer create="EMaxTransformer" modelPath="$(emax:model)">
+  <input pin="video" frame="1" async="true"/>
+  <output pin="emax"/>
+</transformer>
+```
+
+* Overlay the video with the detected face position and visualize it:
+
+``` xml
+<consumer create="VideoPainter:paint-video" title="VIDEO" flip="true" type="1" relative="true" swap="false">
+   <input pin="video;emax" frame="1"/>		
+</consumer>	
+``` 
+
+* Connect an audio sensor:
+
+``` xml
+<sensor create="Audio" option="options/audio" sr="16000" scale="true">
+  <output channel="audio" pin="audio"/>		
+</sensor>	
+```
+
+* Extract audio features with OpenSmile:
+
+``` xml
+<consumer create="TupleEventSender" address="feature@audio">
+  <input pin="audio" address="vad@audio" state="nonzerodur">
+     <transformer create="OSWrapper" configFile="$(config)"/>
+  </input>
+</consumer>
+```
+ 
+* Detect the gender of the user:
+
+``` xml
+<object create="Classifier:cl-gender" trainer="$(model:root)$(model:gender)" address="gender@audio">
+  <listen address="feature@audio"/>
+</object>
+``` 
+
+Strings in the format ``$(variables)`` are variables and defined outside the pipeline in separate configuration files, e.g.:
+
+``` xml
+# sync
+
+sync:pipe:port = 1111					# port used to synchronize pipelines
+sync:notify:url = udp://255.255.255.255:2222		# url to send notifications
+
+# logging
+
+log:use  	=true
+log:dir 	= log
+log:role:user = user
+log:role:agent = agent
+```
+
+The pipeline used by the AVP is located in ``ARIA\System\Agent-Input\ssi\pipes\all-in-one-final\``. Processing is distributed over several files ending on ``.pipeline``:
+
+| File | Task |
+| ------------- | ------------- |
+| ``all-in-one-final`` | The core pipeline, which connects the sensors (microphone and camera) and includes the other pipelines. |
+| ``audio-processing`` | Applies audio processing to the the raw waveform. |
+| ``video-processing`` | Applies video processing to the raw image stream of the camera. |
+| ``interest-processing`` | Fuses audio and video information into a single interest score with a Bayesian Network. |
+| ``asr-kaldi`` | Does the communication with the speech recognition module. |
+| ``recording`` | Logs the interaction and processed streams for later analysis. |
+| ``visualization`` | Displays graphs to monitor the processing. |
+
 
 
 https://rawgit.com/hcmlab/ssi/master/docs/index.html
