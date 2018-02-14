@@ -107,8 +107,8 @@ Strings in the format ``$(variables)`` are variables and defined outside the pip
 ``` xml
 # sync
 
-sync:pipe:port  = 1111					# port used to synchronize pipelines
-sync:notify:url = udp://255.255.255.255:2222		# url to send notifications
+sync:pipe:port  = 1111
+sync:notify:url = udp://255.255.255.255:2222
 
 # logging
 
