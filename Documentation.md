@@ -132,8 +132,6 @@ The pipeline used by the AVP is located in ``ARIA\System\Agent-Input\ssi\pipes\a
 
 For further reading please refer to the official [documentation](https://rawgit.com/hcmlab/ssi/master/docs/index.html):
 
-
-
 ## eMax
 
 ### Output Video Features
