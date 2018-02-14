@@ -13,10 +13,33 @@ As part of the ARIA Valuspa Platform (AVP), SSI is used to capture and synchroni
 
 | Input | Processing | Output |
 | ------------- | ------------- | ------------- |
-| Audio (mono, 16kHz)  | Automatic Speech Recognition (see ASR) | Json string with a n-best list of the recognized words |
-| | Paralinguistic feature extraction (see OpenSmile) and prediction into high-level categories using pre-trained Support Vector Machines (SVM) | Probability scores for Age (4 class), Gender (3 class), Arousal |
-| Video (rgb, 640x480) | Facial feature extraction (see Emax) and inference of high-level concepts with a Bayesian Network | Probability scores for Valence and Interest |
+| Audio (mono, 16kHz)  | Voice activity detection | 1 for voiced frames, 0 otherwise |
+| | Automatic Speech Recognition (see ASR) | Json string with a n-best list of the recognized words |
+| | Paralinguistic feature extraction (see OpenSmile) and prediction into high-level categories using pre-trained Support Vector Machines (SVM) | Probability scores [0..1] for Age (4 class), Gender (3 class), Arousal |
+| Video (rgb, 640x480) | Facial feature extraction (see Emax) and inference of high-level concepts with a Bayesian Network | Probability scores [0..1] for Valence and Interest |
 | | Basic emotion scores (see Emax) | Scores for Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise |
+
+Intermediate processing steps are monitored in different windows:
+
+![](https://github.com/ARIA-VALUSPA/ARIA/blob/beta/System/Agent-Input/ssi/pipes/all-in-one-final/media/female.png)
+
+Final information goes into a single XML string, which is published on a ActiveMQ topic:
+
+```xml
+<user>
+    <arousal short="0.915004" long="0.894549" diff="0.020455" />
+    <valence short="0.323318" long="0.387543" diff="-0.064226" />
+    <interest short="0.648549" long="0.742004" diff="-0.093455" />
+    <gender male="0.320044" female="0.679956" />
+    <age child="0.056634" youth="0.037581" adult="0.664533" senior="0.241252" />
+    <head horizontal="0.841560" vertical="0.395168" activity="0.375328" />
+    <voice active="0.120829" />
+    <speech time="4.5" dur="3.0" isnew="1">Hello Alice, how are you</speech>
+    <face id="1" />
+    <emotions neutral="0.13" anger="0.18" disgust="0.27" fear="0.00" happiness="0.32" sadness="0.01" surprise="0.09" />
+</user>
+```
+
 
 https://rawgit.com/hcmlab/ssi/master/docs/index.html
 
