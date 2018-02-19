@@ -15,15 +15,18 @@
 4. Run get_models.bat from the RunMeFirst folder to download all required models.
 
 #### ASR
-1. Download and install [VMware Workstation Player 12 for Windows 64-bit](https://my.vmware.com/en/web/vmware/free#desktop_end_user_computing/vmware_workstation_player/12_0)
-2. Download and unzip the VM to your hard drive (requires ~ 30 GB disk space and may occupy up to 6 GB RAM)
-     + url:       https://hcm-lab.de/cloud/index.php/s/r6x9ha8XD3YJNzn
-     + password:  Wonderland2016
-3. At the first start of Workstation Player 12 select 'Open a Virtual Machine' and choose 'Ubuntu 64-bit.vmx' from the VM folder (select 'I copied it')
-4. Open the network settings 'Player->Manage->Virtual Machine Settings' and select'Network Adapter'
-    + Choose 'NAT' if the virtual machine should have access to internet.
-    + Otherwise choose 'Host-only'
+You can install the ASR on a physical Linux machine, on a Virtual Machine (VM) or on a Linux Subsystem under windows. Nonetheless, we recommend that you use a high-spec physical machine with a GPU running Linux in order to speed up the ARIA-ASR processing.
+To install the ARIA-ASR server simply copy the ASR folder from this repository to your target machine (virtual or physical), and run the command `./install-aria-asr.sh` inside the main folder. This will download the latest models for all languages and install the necessary libraries (you will be asked to enter your sudo password).
 
+##### Virtual Machine setup
+- If you do not have it installed please download and install VirtualBox. It can be downloaded for free from the official [webpage](https://www.virtualbox.org/).
+- Then, Install the Ubuntu Linux distribution in your VM, and then follow the instructions for installing the ARIA-ASR that indicated above.
+- Finally, open the network settings if the Virtual Machine. Under 'Adapter 1', click the 'Port forwarding' button. You will see that we created a rule ('Rule 1') that will forward your machine's connections to the Virtual Machine on port 8888. This rule allows you to connect to the ARIA-ASR-VM on the same machine by using 'localhost' as the ASR IP address.
+
+##### Windows Subsystem for Linux (bash) setup
+- If not already installed, follow [these instructions](https://msdn.microsoft.com/en-us/commandline/wsl/install_guide) to install  the Windows Subsystem for Linux on Windows 10.
+- Then, follow the instructions for installing the ARIA-ASR as shown above.
+- If you see error messages like this - `-bash: '\r': command not found` - you may need to run the command `dos2unix install-aria-asr.sh` to modify newline characters so they are Unix / Cygwin compatible.
 
 ### Running
 #### ASR
