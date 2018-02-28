@@ -2,7 +2,7 @@ Welcome to the public release of the ARIA-VALUSPA Platform (AVP). The platform i
 
 With AVP, you can build your own Virtual Humans. Our Virtual Human Technology is provided in a modular fashion, with in particular distinct Behaviour Analysis, Dialogue Management and Behaviour Generation modules. See the figure below for a schematic of the framework.
 
-![ARIA Framework Architecture](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/ARIA%20Framework%20Architecture.jpg)
+![ARIA Framework Architecture](http://aria-agent.eu/wp-content/uploads/2018/02/ARIA-VALUSPA-Architecture.jpg)
 
 The Framework comes with the following features:
 
