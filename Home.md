@@ -7,11 +7,17 @@ With AVP, you can build your own Virtual Humans. Our Virtual Human Technology is
 The Framework comes with the following features:
 
 ### Behaviour Analysis
-* Automatic Speech recognition
+* Automatic Speech recognition (ASR, in Kaldi)
+* Paralinguistic analysis (OpenSMILE)
 
 ### Dialogue Management
+* Written in JSON/Java-script compliant Flipper 2.0
+* Outputs FML to Behaviour Generation block
 
 ### Behaviour Generation
+* GRETA for visual behaviour generation
+* CereProc's CereVoice for Text to Speech (high quality voices available separately from CereProc)
+* Unity3D port to put an AVP character in your own Game/AR/VR environment
 
 This wiki contains information [how to install](https://github.com/ARIA-VALUSPA/ARIA-System/wiki/Installation) the Framework, [detailed documentation](https://github.com/ARIA-VALUSPA/ARIA-System/wiki/Documentation) you need when adapting the framework to your own needs, and [some tutorials](https://github.com/ARIA-VALUSPA/ARIA-System/wiki/Tutorials) to get you started.
 
