@@ -11,17 +11,17 @@ The Social Signal Interpretation (SSI) framework offers tools to record, analyse
 
 As part of the ARIA Valuspa Platform (AVP), SSI is used to capture and synchronize sensor inputs, pre-process the raw signals, extract high-level features, collect ASR results and model predictions, and provide this information in a coherent way to the other modules. The following table gives an overview of the in- and outputs:
 
-| Input | Processing | Output |
-| ------------- | ------------- | ------------- |
-| Audio (mono, 16kHz)  | Voice activity detection | 1 for voiced frames, 0 otherwise |
-| | Automatic Speech Recognition (see ASR) | Json string with a n-best list of the recognized words |
-| | Paralinguistic feature extraction (see OpenSmile) and prediction into high-level categories using pre-trained Support Vector Machines (SVM) | Probability scores [0..1] for Age (4 class), Gender (3 class), Arousal and Interest (fused) |
+| Input                | Processing                             | Output                                                                 |
+| -------------------- | -------------------------------------- | ---------------------------------------------------------------------- |
+| Audio (mono, 16kHz)  | Voice activity detection               | 1 for voiced frames, 0 otherwise                                       |
+|                      | Automatic Speech Recognition (see ASR) | Json string with a n-best list of the recognized words                 |
+|                      | Paralinguistic feature extraction (see OpenSmile) and prediction into high-level categories using pre-trained Support Vector Machines (SVM) | Probability scores [0..1] for Age (4 class), Gender (3 class), Arousal and Interest (fused) |
 | Video (rgb, 640x480) | Facial feature extraction (see Emax) and inference of high-level concepts with a Bayesian Network | Probability scores [0..1] for Valence and Interest (fused) |
-| | Basic emotion scores (see Emax) | Scores for Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise |
+|                      | Basic emotion scores (see Emax)        | Scores for Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise |
 
 Intermediate processing steps are monitored in different windows:
 
-![](https://github.com/ARIA-VALUSPA/ARIA/blob/beta/System/Agent-Input/ssi/pipes/all-in-one-final/media/female.png)
+![](img/all-in-one-final.png)
 
 Finally, all information is combined into a single XML string and is published on an ActiveMQ topic:
 
@@ -56,7 +56,7 @@ In SSI, a processing pipeline is defined using a xml-based language. Pipeline fi
 ``` xml
 <sensor create="Camera" option="options/camera" fps="25.0">
    <output channel="video" pin="video" size="2.0s"/>
-</sensor>	
+</sensor>
 ```
 
 * Forward the image stream to Emax:
@@ -73,15 +73,15 @@ In SSI, a processing pipeline is defined using a xml-based language. Pipeline fi
 ``` xml
 <consumer create="VideoPainter:paint-video" title="VIDEO" flip="true" type="1" relative="true" swap="false">
    <input pin="video;emax" frame="1"/>		
-</consumer>	
-``` 
+</consumer>
+```
 
 * Connect an audio sensor:
 
 ``` xml
 <sensor create="Audio" option="options/audio" sr="16000" scale="true">
   <output channel="audio" pin="audio"/>		
-</sensor>	
+</sensor>
 ```
 
 * Extract audio features with OpenSmile:
@@ -93,14 +93,14 @@ In SSI, a processing pipeline is defined using a xml-based language. Pipeline fi
   </input>
 </consumer>
 ```
- 
+
 * Detect the gender of the user:
 
 ``` xml
 <object create="Classifier:cl-gender" trainer="$(model:root)$(model:gender)" address="gender@audio">
   <listen address="feature@audio"/>
 </object>
-``` 
+```
 
 Strings in the format ``$(variables)`` are variables and defined outside the pipeline in separate configuration files with the file extension ``.pipeline-config``, e.g.:
 
@@ -139,11 +139,11 @@ For further reading please refer to the official [documentation](https://rawgit.
 * Action Units [1 2 4 12 25]
 * Six basic emotions
 * Facial Point Locations
-* Head pose in 6 Degrees of Freedom 
-* Face presence 
+* Head pose in 6 Degrees of Freedom
+* Face presence
 * Face location
 
-eMax can also be ran in standalone mode, not using SSI. In this mode, it can output all the features listed above. 
+eMax can also be ran in standalone mode, not using SSI. In this mode, it can output all the features listed above.
 
 ### Periodical Video Features
 
@@ -623,7 +623,7 @@ More specifics on how to write other scenarios can be found on the [wiki](https:
 
 ## FML selection
 
-Here we describe what steps the system takes to respond to the user. The table below shows two turns in a typical user-agent dialogue. The first column shows who has the turn. The second column shows the verbal utterances during the turn. The third column shows the keywords that are extracted from the NLP component of the user's utterance. The user's intent, computed by the Intent Recognizer in DIT++ terms, is shown in column four. The three remaining columns indicate the user's emotional stance, arousal, and valence computed by the Agent Input block through acoustic and visual features (e.g. prosody, facial expressions). 
+Here we describe what steps the system takes to respond to the user. The table below shows two turns in a typical user-agent dialogue. The first column shows who has the turn. The second column shows the verbal utterances during the turn. The third column shows the keywords that are extracted from the NLP component of the user's utterance. The user's intent, computed by the Intent Recognizer in DIT++ terms, is shown in column four. The three remaining columns indicate the user's emotional stance, arousal, and valence computed by the Agent Input block through acoustic and visual features (e.g. prosody, facial expressions).
 
 An illustrated example of user-agent turns with values computed in the Agent Core:
 
@@ -632,13 +632,13 @@ An illustrated example of user-agent turns with values computed in the Agent Cor
 | User | What can you tell me about the white rabbit? | info, white, rabbit | setQuestion | happy | 0.6 | 0.6 |
 | Agent | The white rabbit was mean at the tea party. | |  | inform | angry | 0.6 | 0.2 \\ \bottomrule \\
 
-The Intent Recognizer provides to the agent's mental state in the DM the output of its computation indicating that the user had the communicative function of asking a question (`setQuestion` in DIT++) with some additional keywords ('white' and 'rabbit') representing the subject. The Intent Planner picks an `informStatement` FML Template which is intended to provide information and waits until it is the agent's turn to give the response. This FML template, shown in the example below contains a `var` element for a sentence clause that can be filled with the agent's utterance. All the attributes in the template that are changeable are indicated with a question mark. 
+The Intent Recognizer provides to the agent's mental state in the DM the output of its computation indicating that the user had the communicative function of asking a question (`setQuestion` in DIT++) with some additional keywords ('white' and 'rabbit') representing the subject. The Intent Planner picks an `informStatement` FML Template which is intended to provide information and waits until it is the agent's turn to give the response. This FML template, shown in the example below contains a `var` element for a sentence clause that can be filled with the agent's utterance. All the attributes in the template that are changeable are indicated with a question mark.
 From the agent's mental state, an angry emotional expression has been computed (emotion alignment with sentiment words, such as 'mean'). The agent's emotional expression can be computed from the mental state, `type` becomes `angry` based on alignment with detected sentiment words in the user's utterance, in this case 'mean'.
 The type attribute of the `voice` and `emotion` tags is set accordingly, thus the NVBG system in the Agent Output, upon receiving the transformed FML-APML, can produce the utterance with an angry synthesized voice and behaviours. Finally, given that the Intent Planner does not provide specific values for certainty and emphasis, those attributes obtain a default value (i.e. none). The performative element will produce the appropriate non-verbal behaviour when given in input to the NVBG component in the Agent Output.
 
 The FML Template describing an information statement in DIT++.
 
- 
+
     <fml>
         <speech id="s1" start="0.0" language="english" voice="cereproc">
             <alternative id="alt1" name="inform" type="selectable">
@@ -662,7 +662,7 @@ A list of FML templates can be found in folder of the dialogue manager, usually 
 
 The following is the description of the input parameters of FML Templates:
 
-![FML Templates Tags](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/FMLTemplatesTags.png)
+![FML Templates Tags](img/FMLTemplatesTags.png)
 
 General remarks:
 * In FML Templates taking in input a **sentence**, the punctuation mark MUST be added. Those are the templates that have a place-holder of type `<aria-variable type="sentence" />`
@@ -670,7 +670,7 @@ General remarks:
 
 This is the full list of FML Templates with supported tags and types:
 
-![FML Templates Index Sheet](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/FML-Templates-Index-Sheet.png)
+![FML Templates Index Sheet](img/FML-Templates-Index-Sheet.png)
 
 ## Special FML Templates
 The following are two special templates that can be used for generating back-channel behavior (feedback_empty_n_01.xml) and reactions to user's interruptions (interaction_interruption_reaction_n_01.xml):
@@ -692,9 +692,9 @@ You can set the environment (i.e. background) in use in the ARIA/System/Agent-Ou
 
 Below are two example environments:
 
-![Alice default background](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/AliceDefaultBackground.png)
+![Alice default background](img/AliceDefaultBackground.png)
 
-![Alice with a staircase background](https://github.com/ARIA-VALUSPA/ARIA-System/blob/master/DocumentationMaterial/AliceStairsBackground.png)
+![Alice with a staircase background](img/AliceStairsBackground.png)
 
 ## Selecting what behaviour generator to use
 You can choose between two behaviour generators that come with ARIA-VALUSPA: GRETA or LIVING-ACTOR (LA).

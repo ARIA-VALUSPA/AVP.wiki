@@ -1,7 +1,7 @@
 # 2.3 Release Notes:
 N.B. 2.3 will be released in early July. Release notes here are tentative until actual release.
 ## Greta
-New features: 
+New features:
  - Added support for changing Information States for ARIA agent, currently supporting 2 Information: Interaction State and Language
   -- Interaction States can be: IDLE | ENGAGING | ENGAGED | DISENGAGING
   -- Language can be: english, french and german
@@ -12,7 +12,7 @@ New features:
 Bug Fixes: fixed a bug gazeShift behaviors
 
 # 2.2 Release Notes:
-## GRETA: 
+## GRETA:
 * Updated ARIA-Greta from version 1.0.4 to 1.1.0 (Greta changes below extracted from Greta changelog)
 * New features:
   * Support for emotion tag in backchannel feedback template (i.e. feedback_empty FML template)
@@ -22,7 +22,7 @@ Bug Fixes: fixed a bug gazeShift behaviors
   - The new FML Templates are located in \ARIA-Greta\bin\Examples\ARIA-VALUSPA\FML\Templates-2.0
   - Almost the totality of FML Templates now support Cereproc's <voice emotion="calm|cross|happy|sad"> tag
 ## CereProc:
-* Several bug fixes and improvements: 
+* Several bug fixes and improvements:
   - improved handling of breaks in prosody tags
   - several potential crashs in interruption API have been resolved
   - full support of each interrupt type / boundary type
@@ -36,7 +36,7 @@ Bug Fixes: fixed a bug gazeShift behaviors
 * improved QA matcher
 * improved dialog templates
 ## Framework
-* fixed issue with running the system when the host name contains '_'
+* fixed issue with running the system when the host name contains `'_'`
 * fixed bug in reporting the detected face id
 # 2.1 Release Notes:
 ## GRETA:

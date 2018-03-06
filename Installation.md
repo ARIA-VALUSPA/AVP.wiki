@@ -1,10 +1,10 @@
 ### System requirements
-* Modern high-end CPU 
+* Modern high-end CPU
 * 8 GB RAM (16 GB or more if running the ASR in a virtual machine)
 * CUDA enabled NVidia GPU
 * Close talk microphone
 * Windows 8 64 bit, Windows 10 64 bit
-* Python 3.5.x
+* Python 3.5.2 (not 3.5.3, 3.6.x or 3.5.0)
 
 ### Installation
 #### General system
@@ -41,16 +41,16 @@ See [here](https://github.com/ARIA-VALUSPA/AVP/wiki/Documentation).
 4. In the configuration dialog that shows, enter the IP address of the ASR machine.
 5. For best performance adjust the sensitivity of your microphone so that the audio waveform displayed in a window title 'AUDIO(RAW)' is using the full value range but without clipping:
 
-* sensitivity too low: 
+* sensitivity too low:
 
-![](https://raw.githubusercontent.com/ARIA-VALUSPA/ARIA-System/master/DocumentationMaterial/mic_too_low.PNG)
+![](img/mic_too_low.PNG)
 
 
 * sensitivity too high (causes clipping):
 
-![](https://raw.githubusercontent.com/ARIA-VALUSPA/ARIA-System/master/DocumentationMaterial/mic_too_loud.PNG)
+![](img/mic_too_loud.PNG)
 
 
-* sensitivity about right: 
+* sensitivity about right:
 
-![](https://raw.githubusercontent.com/ARIA-VALUSPA/ARIA-System/master/DocumentationMaterial/mic_good.PNG)
+![](img/mic_good.PNG)
