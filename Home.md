@@ -3,8 +3,10 @@ The platform is developed as part of [ARIA-VALUSPA](http://aria-agent.eu), a EU 
 The current version (3.0) was released on 23 February 2018.
 
 With AVP, you can build your own Virtual Humans. They can be run in Ogre3D, or in Unity3D, the latter also allowing Augmented and Virtual Reality settings. Two example videos can be found here:
+
 * Alice: https://youtu.be/XaiIqPJdCiw
 * Dr Jones: https://youtu.be/Zb4fouzgY6M
+
 Our Virtual Human Technology is provided in a modular fashion, with in particular distinct Behaviour Analysis, Dialogue Management and Behaviour Generation modules.
 See the figure below for a schematic of the framework.
 
