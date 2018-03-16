@@ -728,3 +728,7 @@ In addition to reaction_type, in the template mentioned above (or in any templat
 * LONG: end of sentence
 
 Remember to set composition="replace" in the FML Templates (if not yet done) to make reactions work.
+
+# Unity3D
+
+Unity3D support is not yet available in AVP 3.0, but it is expected by the end of April 2018!
