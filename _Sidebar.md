@@ -16,9 +16,9 @@
   * [Behaviour generation]()
     * [FML Templates](Documentation#fml-templates)
     * [Special FML Templates](Documentation#special-fml-templates)
-    * [Setting Agent's Background](Documentation#setting-the-agents-background)
-    *[Selecting what behaviour generator to use](Documentation#selecting-what-behaviour-generator-to-use)
-    *[Testing reaction to interruptions](Documentation#testing-reaction-to-interruptions)
+    * [Agent's Background](Documentation#setting-the-agents-background)
+    * [Behaviour generator selection](Documentation#selecting-what-behaviour-generator-to-use)
+    * [Testing reaction to interruptions](Documentation#testing-reaction-to-interruptions)
   * [Unity3D](Documentation#unity3d)
 
 * [Installation](Installation)
