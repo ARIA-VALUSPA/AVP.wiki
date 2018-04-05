@@ -153,9 +153,13 @@ When ran in standalone mode, eMax can output statistics of a subset of the outpu
 
 ## ASR
 
-The `run` directory inside the `Module-ASR` folder of this repository contains a universal script called `launch-asr.sh` used to run the ASR server passing all the options to control the behaviour of the execution, for example, select language, mode, end-point detection, ..etc. The script should be run as:
+The `run` directory inside the `Module-ASR` folder of this repository contains a universal script called `launch-asr.sh` used to run the ASR server passing all the options to control the behaviour of the execution. 
+
+The script should be run as:
 
 `./launch-asr.sh --lang [en|de|fr] --socket [ex: 8888] --epoint [true|false] --nbest [n >= 1] --mode [inc|utt] --beamv [ex: 10] --lbeamv [ex: 6] --maxactive [e.g. 2000]`
+
+where,
 
 * `lang`: desired language - English (en), German (de), or French (fr). 
 * `socket`: socket number where the audio will be received (4 digit number).
