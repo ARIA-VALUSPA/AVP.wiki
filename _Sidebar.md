@@ -9,7 +9,7 @@
     * [SSI](Documentation#ssi)
     * [eMax](Documentation#emax)
     * [openSMILE](Documentation#opensmile)
-    * [Automatic Speech Recognition](Documentations#asr)
+    * [Automatic Speech Recognition](Documentation#asr)
   * [Dialogue Management](Documentation#dialogue-management)
     * [Setting Dialogue Scenarios](Documentation#setting-dialogue-scenarios)
     * [FML selection](Documentation#fml-selection)
