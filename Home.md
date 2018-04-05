@@ -1,5 +1,6 @@
 Welcome to the public release of the ARIA-VALUSPA Platform (AVP).
-The platform is developed as part of [ARIA-VALUSPA](http://aria-agent.eu), a EU Horizon 2020 project running from 1 January 2015 to 31 December 2017. The AVP has been adopted by the Nottingham Biomedical Research Centre, which will maintain it until April 2022.
+The platform is developed as part of [ARIA-VALUSPA](http://aria-agent.eu), a EU Horizon 2020 project running from 1 January 2015 to 31 December 2017. The work was funded by European Union Horizon 2020 research and innovation programme, grant agreement No 645378. The AVP has been adopted by the Nottingham Biomedical Research Centre, which will maintain it until April 2022.
+
 The current version (3.0) was released on 23 February 2018.
 
 With AVP, you can build your own Virtual Humans. They can be run in Ogre3D, or in Unity3D, the latter also allowing Augmented and Virtual Reality settings. Two example videos can be found here:
