@@ -115,8 +115,8 @@ This particular behaviour calls a method that sends FML to the behaviour realize
 
 TODO:
 * Describe moves
-* Conditionality of templates
-* Types of arguments (class or is_type and is or constant)
+
+For more information on Flipper and its templates, visit the wiki [here](https://github.com/hmi-utwente/Flipper-2.0/wiki).
 
 ## Custom scenario
 If you want to write your own templates, it's good to use dialogue acts for structuring the dialogue within Flipper in the preconditions of the agent behaviour. For the ARIA-framework, we take the taxonomy from DIT++, found on [https://dit.uvt.nl](https://dit.uvt.nl). The framework helps you to determine which dialogue acts to recognize and how to respond to them.
