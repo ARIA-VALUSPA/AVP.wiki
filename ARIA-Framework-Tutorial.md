@@ -1,13 +1,21 @@
 # Running the default scenario
 
 ## Set up Dialogue Manager
-Go to the folder of the dialogue manager, which is located at `..\ARIA\Agent-Core-New\`. There are two configuration folders in the DM folder, `config` and `configStandalone`. The former is for configuring the dialogue manager in the integrated system, whereas the `configStandalone` is for configuring the dialogue manager without SSI or a behavior realizer, mostly useful for demo purposes.
+Go to the folder of the dialogue manager, which is located at `..\ARIA\Agent-Core-Final\`. In `https://github.com/ARIA-VALUSPA/AVP/tree/master/Agent-Core-Final/src/main/resources` you can find the configuration files.
+* `ARIAFlipper.xml`: This is for logging purposes
+* `aria.properties`: Here you can define the templates you want to use in the dialogue and other properties for Flipper
+* `ariaQAM.properties`: Setting the file for question-answering and what default answers to give if the agent cannot retrieve an answer.
+* `nlg.properties`: A configuration file that was for verbal alignment/entrainment in the AVP, which has been disabled now, since the service is offline. If you're interested in this, contact [Jelte](j.b.vanwaterschoot@utwente.nl).
 
-In the config folder, open the `managers.xml` file and make sure that all managers are *uncommented* (e.g Intent Manager, Turn Manager, etc). To run the simple question answering, you have to make sure the templates loaded in the IntentManager’s templates are: `info-rules.xml`, `opening-rules.xml` and `closing-rules.xml`. In the BehaviourManager’s templates, make sure to activate `info-responses.xml`, `opening-responses.xml` and `closing-responses.xml`. By default this should be the case. In this particular scenario you can greet Alice, ask about the proposed three characters and say goodbye. Be sure to only include a single noun when using anaphora. See in the 'Create your own scenario' section below the reference to the example dialogue that can be held with this scenario.
-
-If you want to run the more extensive (not yet bug-free) QA matcher, be sure to make the lines active of `opening-rules.xml`, `closing-rules.xml` and `question-intent.xml`. Also, adjust the Behaviour Manager’s templates to include `opening-responses.xml`, `closing-responses.xml` and `question-response.xml`. Here you can ask questions which contain specific keywords (see `QAPairs.xlsx` in the tutorial section 'Create your own scenario'), for which Alice knows a response. These have not been fully tested and might contain some weird sentences.
-
-After you have configured the `managers.xml`, you can go to the root folder and start the System according to the instructions in the `README.md`. You can always kill each component separately with the launcher, the Agent Input, the Agent Core or the Agent Output. For the Dialogue Manager, you can kill the Agent Core in between, update your managers.xml or templates if need be and restart it via the launcher (or the `run.bat` in the Agent Core folder, which gives more explanation or possible syntax errors).
+###Templates
+By default, the ARIA, NLU, InteractionManagement, a moves xml, FMLManagement, SocialTemplates and InterruptionHandling are included in Flipper.
+* ARIA includes templates for capturing SSI input
+* NLU is for basic NLU processing
+* InteractionManagement takes care of turn management based on voice activity of the user and agent
+* A moves XML is custom-written dialogue
+* FMLManagement is for translating the moves to FML for GRETA
+* SocialTemplates are for measuring a simplified version of the social relationship between user and agent.
+* InterruptionHandling is for dealing with interruptions of each interlocutor, based on voice activity
 
 # Using NOVA to visualise and analyse an interaction
 
@@ -17,62 +25,98 @@ To use this, you must first set-up the ARIA-Framework to record all system infor
 
 Next, you must [download and install NOVA](https://github.com/hcmlab/nova), which is developed by ARIA-VALUSPA but as a separate tool. To load an ARIA-Interaction, go the ARIA\System\Agent-Input\ssi\pipes\all-in-one\log folder and select a session (each session is stored under a unique timestamp, e.g. 2016-12-05_12-45-06). Within the folder you will find a file 'project.nova'. Simply drag'n drop this file to NOVA.
 
-# Creating your own scenario
-This tutorial will teach you some of the basics of Flipper for the ARIA-VALUSPA project using example templates (please find them in the accompanying Examples.zip). The setup is as follows: for each example we specify some simple rules for the system, we provide the Flipper templates for the example, and we give you a task (optional) to change the template in order to practise.
-A general introduction to and manual for Flipper can be found [here](https://github.com/ARIA-VALUSPA/Flipper/wiki). The tutorial folder contains next to the tutorial files, also documents for:
-* This tutorial (FlipperTutorial.docx)
-* The possible information states in Flipper (Information States.xlsx)
-* The possible tags for emotion in the behaviour class (FMLParameters.docx)
-* The QAPairs used for the more 'complex' QA-matching in Flipper (QAPairs.xlsx)
-* Example of dialogue with the simple QA conversation (Example Dialogue SimpleQA.docx)
+# Dialogue Management: creating your own scenario
+## What is it?
+A dialogue manager is responsible for structuring dialogues between spoken dialogue systems and people. It's often considered the brain of the system. The Dialogue Management (DM) component of the ARIA project is an information-state based approach to dialogue management. Simply said, it listens to user input, updates internal states and outputs behaviours. It runs on the information-state engine called Flipper ([Flipper](https://github.com/hmi-utwente/Flipper-2.0)). Flipper uses behavioural templates, examples can be seen in the example folder or in the /templates folder. 
+### Input Handling
+Whenever we get messages over middleware, we want the DM to be aware of this and update its information-state with the information sent over ActiveMQ. This can be user input (e.g. speech), or feedback from the agent (e.g. if it is talking). All information we get (in either JSON or XML) is put into the information state via the class `InputManager.java` and its template, `ARIA.xml`. To find out what information is available, look at the `ARIA.xml` file, where the entire initial information-state is defined.
 
-With each example we offer our solution in a zip-file. 
-Please extract this zip to: `“..\ARIA\System\Agent-Core-New\templates\Examples\”`
-In `“..\ARIA\System\Agent-Core-New\config\manager.xml”` edit the BehaviourGenerator manager to include the appropriate templates for your example. 
+Currently, we directly copy the input to the information state, such that it has exactly the same name as displayed by input senders (in this case, SSI). To access information in dialogue templates, you can for example use a notation such as `is.states.amq.user.arousal.long` to retrieve the long-term arousal level of the user. A full definition of all fields can be found in `ARIA.xml`.
 
-For example, set: `<template path="../templates/Example/tutorial1.xml"/>`.
+### NLU Handling
+In `NLU.xml` we define templates that create agent moves and their relevance score. The `NLUManager.java' contains code for updating scores of agent moves, based on the user utterance and other parameters (such as level of interest or trust).
 
-## Example 1: Simple Q&A
-This first example shows very basic question-answer behaviour. Flipper is intended to switch (flip) information between modules based on abstract rules. These rules can be based on input the system receives and/or on information state updates the system generates autonomously. Flipper is not intended for use as a QA matcher, but it can be used in this manner. This example shows how, based on some user input, appropriate FML/BML output can be created for response behaviour generation and how this behaviour can depend on the dialogue history. 
+### Moves
+In `Moves_Eval_Quest1.xml` are templates that represent the agent moves. These are selected on the rules in their precondition and optionally with the relevance value returned by the QAMatcher via the NLUManager. Once the score is high enough, the move is added as an FML-template for the agent.
 
-### We specify: greeting and valediction by the agent
-A user says ‘Hi’ (or some synonym),  we want the agent to say ‘Hello to you, `$user_name`’.
-A user says ‘Bye’ (or some synonym), we want the agent to say ‘Bye’ (or some synonym).
-After the initial greeting, the agent does not respond to ‘Hi’ until the conversation is closed by the user saying ‘Bye’.
-Examine the accompanying Flipper templates to see our solution, which is `tutorial1.xml`. Be sure that in the `managers.xml` file, the template path to `tutorial1.xml` is uncommented.
+### FML Handling
+In `FMLManagement.xml` a threshold is checked for the moves (every move has a score) together with the turn to make the agent execute behaviour. This is then sent over the middleware as defined in `FMLManager.java' and `FMLGenerator.java'.
 
-### Task: change the behaviour of the agent by adding the following specification:
-A user says ‘weather’ (or some synonym), we want the agent to say ‘I’m a computer, as long as I’m inside I don’t care about the weather’.
-_Hint_: the synonym list can be found here: “..\ARIA\System\Agent-Core-New\data”. The words on each line are all ‘translated’ to the first word on that line.
+### Social Templates
+In `SocialTemplates.xml`, there is a simple dynamic updating of the trust level of the agent towards the user.
 
-## Example 2: Primitive counselor
-Taking output from the SSI to make a compassionate remark can be enough to have a very primitive counselor, as we show in this example. We look at the valence value from the SSI framework (it is based on both visual and auditory information of the user). Remember to adjust the `managers.xml` to only include the behaviour template of `tutorial2.xml`.
+### InteractionState
+In `InteractionManager.xml`, the interaction state (IDLE, ENGAGED, ENGAGING and DISENGAGING) is computed based on voice and face activity. For a change in the state, a message is sent over ActiveMQ to GRETA to start displaying the appropriate behaviour. It also contains templates for floor management, but these should not be used, as there are still some bugs in them.
 
-### We specify: Response to non-verbal cues
-When the user looks happy (valence > 0.5), the agent says ‘You look happy! Why are you happy?’
-When the user looks unhappy (valence < 0.3), the agent says ‘You seem sad. What happened?’.
-The agent does not say the same thing twice (i.e. the user has to change valence before the agent makes another remark).
-Examine the accompanying Flipper templates to see our solution, `tutorial2.xml`.
+## Download and running
+For now the development is still ongoing and the deployment is not straightforward. Currently we run the system via an IDE (tested in Netbeans and IntelliJ). You can pull the entire repository and open the folder that contains 'ARIA-Core-Final', this is a Maven project. You have to manually add flipper2.0 to the library of the project (you can find it in /lib). Once done, you can run the `Main.java`.
 
-### Task: change the template so that the agent responds after each user utterance with an encouraging remark:
-When a user says something, after the agent made a remark about the user’s state, the agent responds with ‘Really? Tell me more!’. 
-_Hint_: look at Example 1.
+## Writing new dialogue templates
+The information-state engine we use has three major components:
+* An Information State
+* Javascript functions
+* (Behavioural) templates
 
-## Example 3: Funny or not
-In this example we show some logic (e.g. random) and how to use SSI input to select agent behaviour. We want the agent to tell jokes and show that it understands whether or not the user thought the joke was funny. 
+At first you have to sketch what type of information you want to use in your dialogue management. You can take a look at the `ARIA.xml` file for an example of a defined information state. This information state is written in JSON notation. This can contain information you gather from user input, certain settings of the agent of fields to keep track of the dialogue.
 
-### We specify: induced non-verbal response of the user
-The agent takes the initiative.
-The agent selects a random joke (from three options) to crack.
-The agent tells the joke and waits some time before delivering the punch line from that joke.
-Based on the SSI input (valence) we want to user to respond differently:
-A user is smiling after the joke (happiness >= 0.8), the agent says ‘Good joke, made you laugh!’
-A user is not smiling after the joke (happiness < 0.8), the agent says ‘Sorry, not funny?’ 
-Examine the accompanying Flipper templates to see our solution, `tutorial3.xml`.
+Secondly, there is the functionality to use JavaScript functionality. You even have the possibility to use existing JavaScript libraries, if you define this in your `.properties` file (in this project, it's located in the resources folder and is named `aria.properties`, this defines the name of your dialogue engine, the JavaScript libraries you want to use, the templates, the refresh rate. There are some other options too, but these are still in development. JavaScript functions should be written between the `<javascript></javascript>` tags.
 
-### Task: change the behaviour of the agent by adding the following specification:
-If user is present according to SSI, the agent tells jokes. Otherwise the agent does nothing.
-_Hint_: find the appropriate Information State in the `Information States.xlsx` (found in the tutorials folder)
+The third component, the templates, is the most crucial one. Here you will write behavioural rules. You can view these templates as 'if preconditions hold, perform these effects'. On the top-level, these are if-then rules, but can contain more complex comparisons. Usually these are written for example as this:
+
+    <preconditions>
+    <condition><![CDATA[is.states.amq.user.emotion.happiness >= 0.8 ]]></condition>
+    <condition>lastSentenceRepeat</condition>
+    <preconditions>
+
+Here we check if the user's happiness exceeds the value of 0.8. The other condition calls a (imagenary) JavaScript function that checks if the user's last utterance is equal to the previous one and returns `true` if this is yes. The CDATA is used to escape XML tags for JavaScript evaluation. It's also possible to make calls to Java classes in preconditions, these could be written as:
+
+    <preconditions>
+        <method name="isNewSpeech" is="is.states.amq.user.newSpeech>
+	    <object persistent="inputManager" class="eu.aria.dm.managers.InputManager">
+	    </object>
+            <constructor/>
+	    <arguments>
+ 	        <value is_type="JSONString" is="is.states.amq.user.speech"/>
+	        <value is_type="JSONString" is="is.states.user.history.speech"/>   					
+	    </arguments>
+        </method>
+    </preconditions>
+
+Here we call a method `isNewSpeech` in a Java class `InputManager`, which is a persistent object, meaning that we want to create one instance and use this instance every time, instead of creating a new one. The result of the method is put into the information state in the field `is.states.amq.user.newSpeech`. We could give arguments to the constructor of the class as well. We can give some arguments to this method, namely we're giving the current speech and the history of utterances captured. In the method `isNewSpeech` we check if the speech is actually new.
+
+Of course, once you write preconditions, you also have to write effects in these preconditions. These can be written for example as this:
+
+    <effects>
+         <assign is="is.states.user.voiceActivity>addToVoiceActivity(is.states.amq.user.active)</assign>
+    </effects>
+
+You can also add `method` as an effect. In addition, to execute behaviours, a special case of methods is used, namely `function`. The main difference is that functions do not have return types, you write them like below. Functions can only call static Java methods.
+   
+    <effects>
+    <function class="eu.aria.dm.util.Feedback" name="printIS">
+       <arguments>
+           <value is_type="JSONString" is="is.states.user.history.voice"/>
+       </arguments>
+    </function>   
+
+This particular function prints the information state as argument. In the Dialogue Manager, there is the generation of behaviour. These are specific instances of methods, such as this one:
+
+    <effects>
+    <behaviour name="executeTemplate">
+        <object class="eu.aria.dm.behaviours.FMLGenerator" persistent="FMLGenerator">
+        </object>
+        <arguments>
+          <value class="String" is="is.states.agent.fml" is_type="JSONString"/>
+        </arguments>
+    </behaviour>
+    </effects>
+
+This particular behaviour calls a method that sends FML to the behaviour realizer.
+
+TODO:
+* Describe moves
+* Conditionality of templates
+* Types of arguments (class or is_type and is or constant)
 
 ## Custom scenario
 If you want to write your own templates, it's good to use dialogue acts for structuring the dialogue within Flipper in the preconditions of the agent behaviour. For the ARIA-framework, we take the taxonomy from DIT++, found on [https://dit.uvt.nl](https://dit.uvt.nl). The framework helps you to determine which dialogue acts to recognize and how to respond to them.
