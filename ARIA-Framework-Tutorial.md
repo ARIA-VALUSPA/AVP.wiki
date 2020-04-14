@@ -1,7 +1,7 @@
 # Running the default scenario
 
 ## Set up Dialogue Manager
-Go to the folder of the dialogue manager, which is located at `..\ARIA\Agent-Core-Final\`. In `https://github.com/ARIA-VALUSPA/AVP/tree/master/Agent-Core-Final/src/main/resources` you can find the configuration files.
+Go to the folder of the dialogue manager, which is located at `..\ARIA\Agent-Core-Final\`. In the [resources](https://github.com/ARIA-VALUSPA/AVP/tree/master/Agent-Core-Final/src/main/resources) folder you can find the configuration files.
 * `ARIAFlipper.xml`: This is for logging purposes
 * `aria.properties`: Here you can define the templates you want to use in the dialogue and other properties for Flipper
 * `ariaQAM.properties`: Setting the file for question-answering and what default answers to give if the agent cannot retrieve an answer.
