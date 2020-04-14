@@ -623,8 +623,6 @@ The main purpose of the AVP is to develop scenarios for your own. In our agent, 
 
 * In the `ariaQAM.properties` file you have to adjust the QA-knowledge base that matches with your dialogue templates of a different scenario. In the current `ariaQAM.properties` we have put both knowledge bases of the Book-ARIA and Industry-ARIA. You can also change the `defaultanswers.txt`, which are replies when the agent doesn’t know what to say, though this is not a necessity when changing scenarios.
 
-Once the correct dialogue templates and knowledge base are set, we’re ready to launch the dialogue manager. Be sure to have Maven installed, and run the `install_flipper.bat` and `update.bat` in the root folder of the Dialogue Manager first. Once the initial setup is done, you can start the `run.bat`.
-
 More specifics on how to write other scenarios can be found on the [wiki](https://github.com/hmi-utwente/Flipper-2.0/wiki) of [Flipper 2.0](https://github.com/hmi-utwente/Flipper-2.0).
 
 ## FML selection
