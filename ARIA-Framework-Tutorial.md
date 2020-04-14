@@ -7,7 +7,7 @@ Go to the folder of the dialogue manager, which is located at `..\ARIA\Agent-Cor
 * `ariaQAM.properties`: Setting the file for question-answering and what default answers to give if the agent cannot retrieve an answer.
 * `nlg.properties`: A configuration file that was for verbal alignment/entrainment in the AVP, which has been disabled now, since the service is offline. If you're interested in this, contact [Jelte](j.b.vanwaterschoot@utwente.nl).
 
-###Templates
+### Templates
 By default, the ARIA, NLU, InteractionManagement, a moves xml, FMLManagement, SocialTemplates and InterruptionHandling are included in Flipper.
 * ARIA includes templates for capturing SSI input
 * NLU is for basic NLU processing
